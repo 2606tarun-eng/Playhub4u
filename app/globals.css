@@ -75,16 +75,6 @@
   button {
     cursor: pointer;
   }
-
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 101;
-}
-
-  position: sticky;
-  top: 0;
-  z-index: 101;
 }
 
 .text-gradient {

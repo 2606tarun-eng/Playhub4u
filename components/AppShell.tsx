@@ -214,7 +214,7 @@ export default function AppShell({
         </aside>
 
         <div className="contents min-w-0 lg:block lg:flex-1">
-          <header className="sticky top-0 z-30 flex h-19 items-center justify-between gap-3 border-b border-frame-border bg-canvas-glass px-4 backdrop-blur-xl md:px-6 lg:static lg:z-auto lg:h-auto lg:border-0 lg:bg-transparent lg:px-7 lg:py-5 lg:backdrop-blur-none">
+          <header className="fixed inset-x-0 top-0 z-40 flex h-19 items-center justify-between gap-3 border-b border-frame-border bg-canvas-glass px-4 backdrop-blur-xl md:px-6 lg:static lg:z-auto lg:h-auto lg:border-0 lg:bg-transparent lg:px-7 lg:py-5 lg:backdrop-blur-none">
             <div className="min-w-0">
               <h1 className="truncate font-display text-xl font-medium tracking-tight md:text-2xl">
                 Welcome,{" "}
@@ -270,7 +270,7 @@ export default function AppShell({
             </div>
           </header>
 
-          <main className="min-w-0 px-4 pb-28 pt-4 md:px-6 lg:px-7 lg:pb-7">
+          <main className="min-w-0 px-4 pb-28 pt-[5.75rem] md:px-6 lg:px-7 lg:pb-7 lg:pt-4">
             {children}
           </main>
         </div>
