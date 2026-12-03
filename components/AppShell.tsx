@@ -239,7 +239,7 @@ export default function AppShell({
               >
                 <Settings2 className="size-4" />
               </Link>
-              <span className="flex h-10 items-center gap-2 rounded-full bg-sidebar px-3.5 text-xs font-semibold">
+              <span className="flex h-10 items-center gap-2 rounded-full bg-sidebar px-3.5 text-xs font-semibold lg:hidden">
                 <Wallet className="size-3.5 text-primary-soft" />
                 <span className="font-display tabular-nums">
                   {loading || balance == null
