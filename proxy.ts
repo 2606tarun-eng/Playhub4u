@@ -10,7 +10,7 @@ import { isMaintenanceMode } from "@/lib/env"
  */
 const MAINTENANCE_MODE = isMaintenanceMode()
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
   if (MAINTENANCE_MODE) {
