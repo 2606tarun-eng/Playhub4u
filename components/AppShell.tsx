@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -9,12 +9,10 @@ import {
   History,
   Home,
   LogOut,
-  Menu,
   MonitorPlay,
   Settings2,
   Target,
   Wallet,
-  X,
 } from "lucide-react";
 import Logo from "@/components/Logo";
 
@@ -69,7 +67,6 @@ export default function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
   const sidebarPref = useSyncExternalStore(
     subscribeSidebar,
     readSidebarPref,
@@ -255,51 +252,15 @@ export default function AppShell({
               </Link>
               <button
                 type="button"
-                onClick={() => setMenuOpen((open) => !open)}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                className="grid size-10 place-items-center rounded-xl text-text-muted hover:bg-white-subtle lg:hidden"
+                onClick={signOut}
+                aria-label="Sign out"
+                title="Sign out"
+                className="grid size-10 place-items-center rounded-xl text-text-muted hover:bg-white-subtle hover:text-danger-soft lg:hidden"
               >
-                {menuOpen ? (
-                  <X className="size-5" />
-                ) : (
-                  <Menu className="size-5" />
-                )}
+                <LogOut className="size-5" />
               </button>
             </div>
           </header>
-
-          {menuOpen && (
-            <div className="mx-3 rounded-xl border border-border bg-sidebar p-2 shadow-float lg:hidden">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm ${
-                      active
-                        ? "bg-primary-subtle text-primary-soft"
-                        : "text-text-muted hover:bg-white-subtle hover:text-text"
-                    }`}
-                  >
-                    <Icon className="size-4" />
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <button
-                type="button"
-                onClick={signOut}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-text-muted hover:bg-white-subtle hover:text-text"
-              >
-                <LogOut className="size-4" />
-                Sign out
-              </button>
-            </div>
-          )}
 
           <main className="px-4 pb-28 pt-4 md:px-6 lg:px-7 lg:pb-7">
             {children}
@@ -315,7 +276,6 @@ export default function AppShell({
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setMenuOpen(false)}
               className={`flex min-h-13 flex-col items-center justify-center gap-1 rounded-xl text-[9px] font-semibold transition ${
                 active
                   ? "bg-primary-subtle text-primary-soft"
