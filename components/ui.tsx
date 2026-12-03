@@ -200,8 +200,8 @@ export function PageTitle({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div>
+    <div className="mb-7 flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="min-w-0">
         {eyebrow && (
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-soft">
             {eyebrow}

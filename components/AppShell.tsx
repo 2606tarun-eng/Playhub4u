@@ -94,8 +94,8 @@ export default function AppShell({
   const avatar = (username || "P").slice(0, 1).toUpperCase();
 
   return (
-    <div className="app-backdrop min-h-screen bg-canvas p-0 text-text lg:p-7 xl:p-10">
-      <div className="app-frame relative mx-auto min-h-screen max-w-[1500px] overflow-hidden lg:min-h-[calc(100vh-3.5rem)] lg:rounded-[1.75rem] lg:border lg:border-frame-border lg:p-3 xl:min-h-[calc(100vh-5rem)]">
+    <div className="app-backdrop min-h-screen overflow-x-hidden bg-canvas p-0 text-text lg:overflow-x-visible lg:p-7 xl:p-10">
+      <div className="app-frame relative mx-auto flex min-h-screen max-w-[1500px] flex-col overflow-x-hidden lg:min-h-[calc(100vh-3.5rem)] lg:flex-row lg:overflow-hidden lg:rounded-[1.75rem] lg:border lg:border-frame-border lg:p-3 xl:min-h-[calc(100vh-5rem)]">
         <aside
           className={`relative hidden shrink-0 flex-col rounded-[1.35rem] border border-white/5 bg-sidebar p-4 transition-[width] duration-300 ease-out lg:flex ${
             collapsed ? "w-20" : "w-60"
@@ -213,8 +213,8 @@ export default function AppShell({
           </div>
         </aside>
 
-        <div className="min-w-0 flex-1">
-          <header className="flex h-19 items-center justify-between gap-3 border-b border-frame-border px-4 md:px-6 lg:border-0 lg:px-7">
+        <div className="contents min-w-0 lg:block lg:flex-1">
+          <header className="sticky top-0 z-30 flex h-19 items-center justify-between gap-3 border-b border-frame-border bg-canvas-glass px-4 backdrop-blur-xl md:px-6 lg:static lg:z-auto lg:h-auto lg:border-0 lg:bg-transparent lg:px-7 lg:py-5 lg:backdrop-blur-none">
             <div className="min-w-0">
               <h1 className="truncate font-display text-xl font-medium tracking-tight md:text-2xl">
                 Welcome,{" "}
@@ -239,17 +239,14 @@ export default function AppShell({
               >
                 <Settings2 className="size-4" />
               </Link>
-              <Link
-                href="/withdraw"
-                className="flex h-10 items-center gap-2 rounded-full bg-sidebar px-3.5 text-xs font-semibold"
-              >
+              <span className="flex h-10 items-center gap-2 rounded-full bg-sidebar px-3.5 text-xs font-semibold">
                 <Wallet className="size-3.5 text-primary-soft" />
                 <span className="font-display tabular-nums">
                   {loading || balance == null
                     ? "₹—"
                     : `₹${Number(balance).toFixed(2)}`}
                 </span>
-              </Link>
+              </span>
               <button
                 type="button"
                 onClick={signOut}
@@ -259,10 +256,21 @@ export default function AppShell({
               >
                 <LogOut className="size-5" />
               </button>
+              <Link
+                href="/withdraw"
+                className="hidden h-10 items-center gap-2 rounded-full bg-sidebar px-3.5 text-xs font-semibold lg:flex"
+              >
+                <Wallet className="size-3.5 text-primary-soft" />
+                <span className="font-display tabular-nums">
+                  {loading || balance == null
+                    ? "₹—"
+                    : `₹${Number(balance).toFixed(2)}`}
+                </span>
+              </Link>
             </div>
           </header>
 
-          <main className="px-4 pb-28 pt-4 md:px-6 lg:px-7 lg:pb-7">
+          <main className="min-w-0 px-4 pb-28 pt-4 md:px-6 lg:px-7 lg:pb-7">
             {children}
           </main>
         </div>
