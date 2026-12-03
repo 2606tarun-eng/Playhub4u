@@ -72,7 +72,7 @@ export default function ReferralQR({ url, size = 192 }: ReferralQRProps) {
             width={logoSize}
             height={logoSize}
             rx={logoSize * 0.28}
-            fill="#4F46E5"
+            fill="#DBA6CF"
           />
           <polygon
             points={`${center - logoSize * 0.16},${center - logoSize * 0.24} ${
@@ -80,7 +80,7 @@ export default function ReferralQR({ url, size = 192 }: ReferralQRProps) {
             },${center} ${center - logoSize * 0.16},${
               center + logoSize * 0.24
             }`}
-            fill="#FFFFFF"
+            fill="#080708"
           />
         </svg>
       </div>
