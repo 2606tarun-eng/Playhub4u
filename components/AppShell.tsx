@@ -95,7 +95,7 @@ export default function AppShell({
 
   return (
     <div className="app-backdrop min-h-screen overflow-x-hidden bg-canvas p-0 text-text lg:overflow-x-visible lg:p-7 xl:p-10">
-      <div className="app-frame relative mx-auto flex min-h-screen max-w-[1500px] flex-col overflow-x-hidden lg:min-h-[calc(100vh-3.5rem)] lg:flex-row lg:overflow-hidden lg:rounded-[1.75rem] lg:border lg:border-frame-border lg:p-3 xl:min-h-[calc(100vh-5rem)]">
+      <div className="app-frame relative mx-auto flex min-h-screen max-w-[1500px] flex-col overflow-x-hidden lg:h-[calc(100vh-3.5rem)] lg:min-h-0 lg:flex-row lg:overflow-hidden lg:rounded-[1.75rem] lg:border lg:border-frame-border lg:p-3 xl:h-[calc(100vh-5rem)]">
         <aside
           className={`relative hidden shrink-0 flex-col rounded-[1.35rem] border border-white/5 bg-sidebar p-4 transition-[width] duration-300 ease-out lg:flex ${
             collapsed ? "w-20" : "w-60"
@@ -213,7 +213,7 @@ export default function AppShell({
           </div>
         </aside>
 
-        <div className="contents min-w-0 lg:block lg:flex-1">
+        <div className="contents min-w-0 lg:block lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <header className="fixed inset-x-0 top-0 z-40 flex h-19 items-center justify-between gap-3 border-b border-frame-border bg-canvas-glass px-4 backdrop-blur-xl md:px-6 lg:static lg:z-auto lg:h-auto lg:border-0 lg:bg-transparent lg:px-7 lg:py-5 lg:backdrop-blur-none">
             <div className="min-w-0">
               <h1 className="truncate font-display text-xl font-medium tracking-tight md:text-2xl">
