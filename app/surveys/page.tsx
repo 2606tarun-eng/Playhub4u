@@ -495,7 +495,7 @@ export default function SurveysPage() {
       </section>
 
       <section className="mt-10">
-        <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-5 flex flex-col items-end gap-4">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary-soft">
               Explore opportunities
