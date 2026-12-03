@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  ChevronRight,
   GripVertical,
   History,
   Home,
@@ -184,9 +185,16 @@ export default function AppShell({
             </button>
           </div>
 
-          <div
-            className={`mt-4 rounded-xl border border-border bg-white-subtle ${
+          <Link
+            href="/profile"
+            aria-label="View profile"
+            title={collapsed ? "View profile" : undefined}
+            className={`mt-4 block rounded-xl border transition ${
               collapsed ? "p-2" : "p-3"
+            } ${
+              pathname === "/profile"
+                ? "border-primary-border bg-primary-subtle"
+                : "border-border bg-white-subtle hover:border-border-strong"
             }`}
           >
             <div
@@ -200,17 +208,22 @@ export default function AppShell({
                 </span>
               </span>
               {!collapsed && (
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold">
-                    {username || "Member account"}
-                  </p>
-                  <p className="truncate text-[9px] text-text-dim">
-                    Verified member
-                  </p>
-                </div>
+                <>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-semibold">
+                      {username || "Member account"}
+                    </p>
+                    <p className="truncate text-[9px] text-text-dim">
+                      {pathname === "/profile"
+                        ? "Viewing profile"
+                        : "Verified member"}
+                    </p>
+                  </div>
+                  <ChevronRight className="size-3.5 shrink-0 text-text-dim" />
+                </>
               )}
             </div>
-          </div>
+          </Link>
         </aside>
 
         <div className="contents min-w-0 lg:block lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
