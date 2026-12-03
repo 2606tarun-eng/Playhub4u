@@ -1,0 +1,24 @@
+name: Postback worker
+
+# Free tier: GitHub Actions scheduled workflows. Runs every 5 minutes and
+# calls the protected worker endpoint. Set the repository variables
+# APP_URL (e.g. https://your-app.vercel.app) and secret CRON_SECRET.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  process-postbacks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Process queued postbacks
+        if: ${{ vars.APP_URL != '' }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer ${CRON_SECRET}" \
+            "${APP_URL}/api/cron/postbacks"
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
